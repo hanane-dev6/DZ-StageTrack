@@ -1,0 +1,25 @@
+@startuml 04_deploiement
+title DZ-StageTrack - Diagramme de déploiement
+
+node "Navigateur utilisateur" as NAV {
+  artifact "Interface React + Vite + Tailwind" as UI
+}
+node "Vercel" as VERCEL {
+  artifact "Build statique frontend" as FE
+}
+node "Render" as RENDER {
+  component "FastAPI\n(Routes / Services / Models)" as API
+  component "/health et /docs" as HEALTH
+}
+node "Neon ou Supabase" as DBHOST {
+  database "PostgreSQL" as PG
+}
+node "GitHub" as GH {
+  component "API publique GitHub" as GHAPI
+}
+
+NAV --> VERCEL : HTTPS
+NAV --> RENDER : HTTPS, REST, JSON, JWT
+RENDER --> DBHOST : SQL sur TLS
+RENDER --> GH : HTTPS
+@enduml

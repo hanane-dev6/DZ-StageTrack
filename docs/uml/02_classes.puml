@@ -1,0 +1,74 @@
+@startuml 02_classes
+title DZ-StageTrack - Diagramme de classes (structure principale)
+skinparam classAttributeIconSize 0
+
+class User {
+  id : int
+  email : str
+  password_hash : str
+  role : str
+}
+class Student {
+  id : int
+  nom : str
+  prenom : str
+  github_username : str
+  bio : str
+  +syncGithub()
+}
+class Company {
+  id : int
+  nom : str
+  adresse : str
+  description : str
+  +publishOffer()
+}
+class University {
+  id : int
+  nom : str
+  wilaya : str
+}
+class Speciality {
+  id : int
+  nom : str
+}
+class Skill {
+  id : int
+  nom : str {unique, normalisé}
+}
+class Offer {
+  id : int
+  titre : str
+  description : str
+  lieu : str
+  duree : str
+  date_limite : date
+  statut : str
+  +isEligible(student : Student) : bool
+  +computeScore(student : Student) : float
+}
+class Application {
+  id : int
+  statut : str
+  date_candidature : datetime
+  score_matching : float
+  +changeStatus(nouveau : str) : bool
+}
+class GithubCache {
+  github_username : str
+  donnees_json : json
+  updated_at : datetime
+}
+
+User "1" -- "0..1" Student : user_id
+User "1" -- "0..1" Company : user_id
+Company "1" -- "0..*" Offer : publie
+Student "1" -- "0..*" Application : soumet
+Offer "1" -- "0..*" Application : reçoit
+Student "*" -- "*" Skill : possède
+Offer "*" -- "*" Skill : exige
+Offer "*" -- "*" University : réservée à
+Student "0..*" -- "1" University : étudie à
+Student "0..*" -- "1" Speciality : spécialité
+Student "1" -- "0..1" GithubCache : cache
+@enduml

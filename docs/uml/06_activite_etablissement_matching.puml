@@ -1,0 +1,24 @@
+@startuml 06_activite_etablissement_matching
+title DZ-StageTrack - Diagramme d'activité : établissement et matching
+
+start
+:Consulter offre;
+if (Restriction par établissement définie ?) then (oui)
+  if (Établissement de l'étudiant admissible ?) then (oui)
+  else (non)
+    :Candidature interdite (403);
+    stop
+  endif
+else (non)
+  :Admissible automatiquement;
+endif
+:Calculer intersection des tags normalisés;
+:score = communes / exigées x 100;
+:Afficher score;
+note right
+  La candidature reste soumise
+  aux autres règles (CV complet,
+  offre ouverte, absence de doublon).
+end note
+stop
+@enduml

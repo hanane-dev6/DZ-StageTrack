@@ -1,0 +1,24 @@
+@startuml 03_etats_candidature
+title DZ-StageTrack - Diagramme d'états-transitions d'une candidature
+
+[*] --> RECUE : création (Postuler)
+RECUE --> EN_ETUDE : changerStatut(EN_ETUDE)
+EN_ETUDE --> ENTRETIEN : changerStatut(ENTRETIEN)
+ENTRETIEN --> ACCEPTEE : changerStatut(ACCEPTEE)
+ENTRETIEN --> REFUSEE : changerStatut(REFUSEE)
+ACCEPTEE --> [*]
+REFUSEE --> [*]
+
+note right of RECUE
+  Garde : entreprise propriétaire de l'offre
+  et transition autorisée.
+  Toute transition illégale est rejetée.
+end note
+note bottom of ACCEPTEE
+  Etats terminaux.
+end note
+note bottom of ENTRETIEN
+  Choix proposé : Refusée depuis En étude
+  non autorisée par le guide. A valider avec le professeur.
+end note
+@enduml

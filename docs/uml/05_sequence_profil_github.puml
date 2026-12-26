@@ -1,0 +1,29 @@
+@startuml 05_sequence_profil_github
+title DZ-StageTrack - Séquence : mise à jour du profil et synchronisation GitHub
+
+actor "Étudiant" as U
+participant "React" as FE
+participant "FastAPI" as API
+database "PostgreSQL" as DB
+participant "GitHub API" as GH
+
+U -> FE : Modifier le profil
+FE -> API : PATCH /students/me (JWT)
+API -> API : Vérifier JWT et données
+API -> DB : Vérifier le cache github_cache
+alt cache valide (moins de 24 h)
+  DB --> API : Données locales
+else cache absent ou expiré
+  API -> GH : GET /users/{username} et /repos
+  alt réponse OK
+    GH --> API : Profil et dépôts JSON
+    API -> DB : Sauver cache et profil
+    DB --> API : OK
+  else erreur (404, limite, panne)
+    API -> DB : Lire cache périmé
+    DB --> API : Cache périmé ou vide
+  end
+end
+API --> FE : Profil et état GitHub
+FE --> U : Afficher le résultat
+@enduml

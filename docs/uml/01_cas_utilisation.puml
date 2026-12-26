@@ -1,0 +1,35 @@
+@startuml 01_cas_utilisation
+title DZ-StageTrack - Diagramme de cas d'utilisation
+left to right direction
+actor "Étudiant" as ET
+actor "Entreprise" as EN
+
+rectangle "Système DZ-StageTrack" {
+  usecase "S'authentifier" as UC1
+  usecase "Gérer CV" as UC2
+  usecase "Synchroniser GitHub" as UC3
+  usecase "Consulter offres et matching" as UC4
+  usecase "Postuler" as UC5
+  usecase "Suivre candidature" as UC6
+  usecase "Vérifier admissibilité" as UC7
+  usecase "Gérer profil entreprise" as UC8
+  usecase "Publier offres" as UC9
+  usecase "Consulter candidatures et CV" as UC10
+  usecase "Changer statut" as UC11
+}
+
+ET --> UC1
+ET --> UC2
+ET --> UC3
+ET --> UC4
+ET --> UC5
+ET --> UC6
+EN --> UC1
+EN --> UC8
+EN --> UC9
+EN --> UC10
+EN --> UC11
+
+UC5 ..> UC7 : <<include>>
+UC4 ..> UC7 : <<include>>
+@enduml
