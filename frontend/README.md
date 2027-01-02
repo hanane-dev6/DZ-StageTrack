@@ -1,16 +1,101 @@
-# React + Vite
+# DZ-StageTrack – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Présentation
 
-Currently, two official plugins are available:
+DZ-StageTrack est une plateforme de gestion des offres
+de stage et des candidatures destinée aux étudiants
+et aux entreprises.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies utilisées
 
-## React Compiler
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router DOM
+- Lucide React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prérequis
 
-## Expanding the Oxlint configuration
+- Node.js compatible avec la version de Vite utilisée
+- npm
+- Git
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Installation
+
+Depuis la racine du projet :
+
+```bash
+cd frontend
+npm ci
+```
+
+## Lancement de l'application
+
+```bash
+npm run dev
+```
+
+Ouvrir dans le navigateur l'adresse indiquée
+dans le terminal, généralement :
+
+http://localhost:5173
+
+## Compilation
+
+```bash
+npm run build
+```
+
+Les fichiers compilés sont générés dans le dossier dist.
+
+## Fonctionnalités
+
+### Étudiant
+
+- Tableau de bord
+- Recherche des offres de stage
+- Score de matching
+- Vérification de l'admissibilité
+- Envoi et suivi des candidatures
+- Gestion du CV et du profil
+
+### Entreprise
+
+- Tableau de bord
+- Publication et gestion des offres
+- Gestion des candidatures reçues
+- Consultation des CV
+- Modification des statuts
+- Gestion du profil entreprise
+
+## Structure du frontend
+
+- src/components : composants réutilisables
+- src/pages : pages de l'application
+- src/layouts : structures des interfaces
+- src/context : gestion des données partagées
+- src/assets : ressources graphiques
+- src/App.jsx : configuration des routes
+- src/main.jsx : point d'entrée
+
+## Gestion des données
+
+La version actuelle utilise React Context et
+sessionStorage pour simuler les échanges entre
+les espaces étudiant et entreprise.
+
+## État du développement
+
+- Design UI/UX : terminé
+- Interfaces React : réalisées
+- Tests fonctionnels manuels : effectués
+- Compilation : réussie
+- Intégration FastAPI : à réaliser
+- Authentification réelle : à intégrer
+
+## Contribution
+
+Design UI/UX et développement frontend : Ibtissem.
+
+Projet académique de génie logiciel – 1CS.
