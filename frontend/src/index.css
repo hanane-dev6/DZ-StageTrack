@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Charte graphique DZ-StageTrack */
+@theme {
+  --color-petrole: #164e63;
+  --color-turquoise: #0d9488;
+  --color-menthe: #ccfbf1;
+  --color-fond: #f1faf9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #164e63;
+}
+
+button {
+  cursor: pointer;
+}
